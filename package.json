@@ -1,7 +1,7 @@
 {
   "name": "Hydrogen",
-  "main": "./lib/main",
-  "version": "2.14.1",
+  "main": "./dist/main",
+  "version": "2.16.4",
   "description": "Run code interactively, inspect data, and plot. All the power of Jupyter kernels, inside your favorite text editor.",
   "author": "nteract contributors",
   "keywords": [
@@ -35,11 +35,22 @@
     ]
   },
   "scripts": {
-    "flow": "flow",
-    "prettier": "prettier --write \"lib/**/*.js\" \"spec/**/*.js\"",
+    "format": "prettier --write .",
+    "test.format": "prettier . --check",
+    "lint": "eslint . --fix",
+    "test.lint": "eslint .",
+    "build.test": "npm run build && npm run test",
+    "test": "echo 'test without rebuilding' && atom --test spec",
+    "clean": "shx rm -rf dist",
+    "clean.prod": "shx rm -rf ./dist/**/*.d.ts ./dist/tsconfig.tsbuildinfo",
+    "dev": "npm run clean && tsc -p lib/tsconfig.json --watch",
+    "tsc": "tsc -p lib/tsconfig.json || echo done",
+    "build": "npm run clean && npm run tsc && npm run clean.prod",
     "build:services-docs": "markdox lib/services/index.js -o lib/services/README.md",
     "build:plugin-docs": "markdox lib/plugin-api/hydrogen-provider.js lib/plugin-api/hydrogen-kernel.js -o docs/PluginAPI.md",
-    "build:docs": "npm run build:plugin-docs && npm run build:services-docs"
+    "build:docs": "npm run build:plugin-docs && npm run build:services-docs",
+    "build-commit": "build-commit -o dist",
+    "prepare": "npm run build"
   },
   "atomTestRunner": "atom-jasmine3-test-runner",
   "repository": "https://github.com/nteract/hydrogen",
@@ -47,27 +58,16 @@
   "engines": {
     "atom": ">=1.28.0 <2.0.0"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
-  "lint-staged": {
-    "{lib,spec}/**/*.js": [
-      "prettier --write"
-    ]
-  },
   "dependencies": {
-    "@babel/runtime-corejs2": "^7.0.0",
     "@jupyterlab/services": "^0.52.0",
     "@nteract/commutable": "^7.1.4",
-    "@nteract/markdown": "^4.3.7",
+    "@nteract/markdown": "^4.5.1",
     "@nteract/mathjax": "^4.0.2",
     "@nteract/outputs": "^3.0.0",
     "@nteract/plotly": "^1.48.3",
     "@nteract/transform-vega": "^7.0.0",
-    "anser": "^1.4.8",
-    "atom-select-list": "^0.7.0",
+    "anser": "^2.0.1",
+    "atom-select-list": "^0.8.1",
     "escape-carriage": "^1.2.0",
     "escape-string-regexp": "^4.0.0",
     "jmp": "^2.0.0",
@@ -76,15 +76,15 @@
     "mathjax-electron": "^3.0.0",
     "mobx": "^5.1.1",
     "mobx-react": "^6.0.0",
-    "react": "^16.8.6",
-    "react-dom": "^16.8.6",
-    "react-table": "^6.10.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-table": "^6.11.5",
     "spawnteract": "^5.1.0",
     "strip-indent": "^3.0.0",
-    "styled-components": "^5.0.1",
+    "styled-components": "^5.2.3",
     "tildify": "^2.0.0",
     "uuid": "^8.0.0",
-    "ws": "^3.3.1",
+    "ws": "^7.0.0",
     "xmlhttprequest": "^1.8.0"
   },
   "consumedServices": {
@@ -113,14 +113,31 @@
     }
   },
   "devDependencies": {
-    "atom-jasmine3-test-runner": "^4.0.0",
-    "enzyme": "^3.10.0",
-    "enzyme-adapter-react-16": "^1.15.1",
-    "flow-bin": "^0.125.1",
-    "husky": "^4.2.1",
-    "lint-staged": "^10.0.7",
+    "@nteract/types": "^7.1.7",
+    "@types/atom": "^1.40.10",
+    "@types/enzyme": "^3.10.8",
+    "@types/enzyme-adapter-react-16": "^1.0.6",
+    "@types/lodash": "^4.14.168",
+    "@types/node": "^14.14.37",
+    "@types/react": "^17.0.8",
+    "@types/react-dom": "^17.0.5",
+    "@types/react-table": "^6",
+    "@types/react-test-renderer": "^17.0.1",
+    "@types/styled-components": "^5.1.9",
+    "@types/uuid": "^8.3.0",
+    "@types/ws": "^7.4.1",
+    "atom-jasmine3-test-runner": "^5.2.5",
+    "build-commit": "^0.1.4",
+    "electron": "^6",
+    "enzyme": "^3.11.0",
+    "enzyme-adapter-react-16": "^1.15.6",
+    "eslint": "7",
+    "eslint-config-atomic": "^1.14.4",
+    "eslint-plugin-you-dont-need-lodash-underscore": "^6.12.0",
     "markdox": "^0.1.10",
-    "prettier": "^2.0.0",
-    "react-test-renderer": "^16.0.0"
+    "prettier-config-atomic": "^2.0.5",
+    "react-test-renderer": "^17.0.2",
+    "shx": "^0.3.3",
+    "typescript": "^4.2.4"
   }
 }
